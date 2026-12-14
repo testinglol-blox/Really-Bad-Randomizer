@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#202124" />
+  <meta name="description" content="Really Bad Randomizer — a chaotic Roblox PvP randomizer with 100+ items." />
+  <title>Really Bad Randomizer | TestingLOL</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900;1000&display=swap');
+    :root { --bg:#202124; --panel:#292b30; --panel2:#303238; --red:#ff3c32; --orange:#ff8a24; --cyan:#35e6ee; --white:#f7f7f8; --muted:#b8bbc3; }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; scroll-padding-top:90px; }
+    body { margin:0; background:var(--bg); color:var(--white); font-family:Nunito,system-ui,sans-serif; }
+    a { color:inherit; text-decoration:none; }
+    .topbar { position:sticky; top:0; z-index:20; background:rgba(25,26,29,.94); backdrop-filter:blur(12px); border-bottom:1px solid #ffffff16; }
+    .nav { max-width:1160px; margin:auto; min-height:78px; padding:12px 24px; display:flex; align-items:center; justify-content:space-between; gap:24px; }
+    .brand img { display:block; width:180px; height:auto; }
+    .navlinks { display:flex; align-items:center; gap:8px; }
+    .navlinks a { color:#d4d5da; font-weight:800; padding:10px 15px; border-radius:999px; transition:.2s; }
+    .navlinks a:hover,.navlinks a.active { color:white; background:#ffffff12; }
+    .navlinks .play-nav { background:var(--red); color:white; padding-inline:20px; }
+    .menu { display:none; border:1px solid #ffffff30; color:white; background:transparent; border-radius:10px; padding:8px 12px; font:inherit; font-weight:900; }
+    .wrap { width:min(1120px, calc(100% - 40px)); margin:auto; }
+    .hero { min-height:630px; display:grid; grid-template-columns:1.03fr .97fr; align-items:center; gap:55px; padding:72px 0 82px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:8px; color:var(--cyan); text-transform:uppercase; letter-spacing:2px; font-size:.78rem; font-weight:1000; }
+    .dot { width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 14px var(--cyan); }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { font-size:clamp(2.7rem,6vw,5.1rem); line-height:.94; letter-spacing:-3px; margin:20px 0 22px; font-weight:1000; text-transform:uppercase; }
+    h1 span { color:var(--red); text-shadow:3px 3px 0 #fff; }
+    .lead { color:#e0e1e5; font-size:1.16rem; line-height:1.65; max-width:570px; }
+    .warning { color:#ff625b; font-weight:900; margin:20px 0 25px; }
+    .actions { display:flex; flex-wrap:wrap; gap:13px; align-items:center; }
+    .btn { display:inline-flex; justify-content:center; align-items:center; gap:9px; padding:13px 22px; border-radius:13px; font-weight:1000; border:1px solid transparent; transition:transform .18s,filter .18s; cursor:pointer; }
+    .btn:hover { transform:translateY(-3px); filter:brightness(1.08); }
+    .primary { background:var(--red); color:white; box-shadow:0 9px 26px #ff3c3238; }
+    .secondary { border-color:#ffffff35; background:#ffffff0b; color:white; }
+    .tiny { color:var(--muted); font-size:.78rem; margin-top:16px; }
+    .tiny a { text-decoration:underline; text-underline-offset:3px; }
+    .art-wrap { position:relative; }
+    .art-wrap:before { content:""; position:absolute; inset:9% -5% -5% 9%; border:2px solid var(--cyan); border-radius:24px; transform:rotate(4deg); opacity:.6; }
+    .hero-art { position:relative; width:100%; aspect-ratio:1/1; object-fit:cover; border-radius:20px; border:1px solid #ffffff35; box-shadow:0 25px 65px #0008; }
+    .art-tag { position:absolute; bottom:20px; left:-18px; background:var(--orange); color:#171717; padding:10px 18px; border-radius:10px; font-weight:1000; transform:rotate(-4deg); box-shadow:0 8px 20px #0006; }
+    section { padding:88px 0; }
+    .section-head { text-align:center; max-width:720px; margin:0 auto 42px; }
+    .section-head h2 { font-size:clamp(2rem,4vw,3.25rem); text-transform:uppercase; line-height:1; margin-bottom:14px; font-weight:1000; }
+    .section-head h2 span { color:var(--red); }
+    .section-head p { color:var(--muted); line-height:1.7; font-size:1.05rem; }
+    .about-grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    .feature { background:var(--panel); border:1px solid #ffffff12; padding:27px; border-radius:18px; }
+    .feature .icon { font-size:1.8rem; margin-bottom:12px; }
+    .feature h3 { margin-bottom:8px; font-size:1.2rem; }
+    .feature p { color:var(--muted); line-height:1.65; margin:0; }
+    .how { background:#1b1c1f; }
+    .steps { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .step { background:var(--panel); padding:27px; border-radius:18px; border:1px solid #ffffff12; }
+    .number { width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#ff3c3220;color:#ff655d;font-weight:1000;font-size:1.1rem;margin-bottom:18px; }
+    .step h3 { margin-bottom:8px; }
+    .step p { color:var(--muted); line-height:1.65; margin:0; }
+    .gallery-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .gallery-card { position:relative; overflow:hidden; border-radius:16px; background:#34363d; border:1px solid #ffffff20; aspect-ratio:4/3; }
+    .gallery-card img,.gallery-card video { width:100%;height:100%;object-fit:cover;display:block; }
+    .gallery-card:hover img { transform:scale(1.05); }
+    .gallery-card video { background:#09090d; }
+    .video-card figcaption { pointer-events:none; }
+    .placeholder { height:100%; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; color:#c6c8cf; text-align:center; padding:15px; background:linear-gradient(145deg,#34363d,#24262b); }
+    .placeholder b { font-size:2.2rem; color:var(--cyan); font-weight:600; }
+    .placeholder strong { font-size:.95rem; }
+    .placeholder small { color:#9296a1; }
+    .gallery-card figcaption { position:absolute; bottom:0; left:0; right:0; padding:26px 15px 13px; background:linear-gradient(transparent,#000b); font-weight:900; }
+    .trailer-section { background:#1b1c1f; }
+    .trailer-frame { max-width:960px; margin:0 auto; overflow:hidden; border:1px solid #ffffff25; border-radius:20px; background:#09090d; box-shadow:0 24px 60px #0007; }
+    .trailer-frame video { display:block; width:100%; aspect-ratio:16/9; background:#09090d; }
+    .trailer-note { max-width:760px; margin:18px auto 0; color:var(--muted); text-align:center; line-height:1.65; }
+    .cta { background:linear-gradient(120deg,#3a2024,#292b30 65%); border:1px solid #ff3c3240; border-radius:24px; padding:45px; text-align:center; }
+    .cta h2 { font-size:clamp(2rem,4vw,3rem); margin-bottom:12px; text-transform:uppercase; }
+    .cta p { color:var(--muted); }
+    footer { border-top:1px solid #ffffff15; padding:27px 20px; color:#9296a1; text-align:center; font-size:.88rem; }
+    footer strong { color:white; }
+    @media(max-width:800px) {
+      .hero { grid-template-columns:1fr; gap:40px; padding-top:55px; min-height:auto; }
+      .art-wrap { max-width:560px; margin:0 auto; width:90%; }
+      .steps { grid-template-columns:1fr; }
+      .about-grid { grid-template-columns:1fr 1fr; }
+    }
+    @media(max-width:620px) {
+      .nav { min-height:68px; }
+      .brand img { width:145px; }
+      .menu { display:block; }
+      .navlinks { display:none; position:absolute; top:68px; left:0; right:0; padding:14px 20px 20px; background:#191a1d; border-bottom:1px solid #ffffff20; flex-direction:column; align-items:stretch; }
+      .navlinks.open { display:flex; }
+      .navlinks a { text-align:center; }
+      .about-grid,.gallery-grid { grid-template-columns:1fr; }
+      section { padding:65px 0; }
+      .cta { padding:32px 20px; }
+      h1 { letter-spacing:-2px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Main navigation">
+      <a class="brand" href="#home" aria-label="TestingLOL home"><img src="assets/testinglol-logo.png" alt="TestingLOL logo"></a>
+      <button class="menu" id="menuButton" aria-expanded="false" aria-controls="navLinks">☰ Menu</button>
+      <div class="navlinks" id="navLinks">
+        <a href="#home" class="active">Home</a>
+        <a href="#how-to-play">How to Play</a>
+        <a href="#about">About</a>
+        <a href="#trailer">Trailer</a>
+        <a href="#gallery">Gallery</a>
+        <a class="play-nav" href="#play">Play Game ↗</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <div class="wrap">
+      <section class="hero" id="home">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> A TestingLOL game</div>
+          <h1>Really Bad<br><span>Randomizer</span></h1>
+          <p class="lead">A chaotic Roblox PvP randomizer where every fight gives you three random items. Make a strategy, embrace the nonsense, and try not to get completely destroyed.</p>
+          <p class="warning">⚠ 100+ items. Wild combos. Absolutely questionable balance.</p>
+          <div class="actions">
+            <a class="btn primary" href="https://www.roblox.com/games/85435371910064/Really-Bad-Randomizer" target="_blank" rel="noreferrer">▶ Play This Game</a>
+            <a class="btn secondary" href="https://www.roblox.com/games/5670218884/item-asylum" target="_blank" rel="noreferrer">Item Asylum ↗</a>
+            <a class="btn secondary" href="#how-to-play">How to Play ↓</a>
+          </div>
+          <p class="tiny">Inspired by <a href="https://www.roblox.com/games/5670218884/item-asylum" target="_blank" rel="noreferrer">Item Asylum</a> — a chaotic Roblox experience.</p>
+        </div>
+        <div class="art-wrap">
+          <img class="hero-art" src="assets/game-art.png" alt="Really Bad Randomizer game artwork">
+          <div class="art-tag">R.B.R. · TESTING PLACE</div>
+        </div>
+      </section>
+    </div>
+
+    <section id="about">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow"><span class="dot"></span> What is the chaos?</div>
+          <h2>About <span>the Game</span></h2>
+          <p>Really Bad Randomizer is a chaotic PvP randomizer packed with 100+ items: memes, references, simple tools, combo items, and overpowered surprises. Some items are useful. Some are… not. Figure out what you got and make it count.</p>
+        </div>
+        <div class="about-grid">
+          <article class="feature"><div class="icon">🎲</div><h3>Random every round</h3><p>Get three random items and adapt your playstyle to whatever the game throws at you.</p></article>
+          <article class="feature"><div class="icon">💥</div><h3>100+ wild items</h3><p>Discover meme-inspired, reference-based, combo, and overpowered items.</p></article>
+          <article class="feature"><div class="icon">⚔️</div><h3>Chaotic PvP</h3><p>Use your loadout to battle other players in unpredictable fights.</p></article>
+          <article class="feature"><div class="icon">🧪</div><h3>Expect the unexpected</h3><p>Experiment with strange item combinations. The most ridiculous plan might work.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="how" id="how-to-play">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow"><span class="dot"></span> New player?</div>
+          <h2>How to <span>Play</span></h2>
+          <p>Jump in, check your random loadout, and see what kind of trouble you can cause.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><div class="number">01</div><h3>Join the game</h3><p>Open the Roblox game using the Play Game button. Follow the game's access requirements if it is still in a private or testing phase.</p></article>
+          <article class="step"><div class="number">02</div><h3>Get your items</h3><p>You'll be given three random items. Take a moment to understand what each one does and how they might work together.</p></article>
+          <article class="step"><div class="number">03</div><h3>Fight & experiment</h3><p>Use your items, battle other players, and try different strategies. Have fun with the chaos!</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="trailer-section" id="trailer">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow"><span class="dot"></span> Watch the chaos</div>
+          <h2>Official <span>Trailer</span></h2>
+          <p>Get a first look at Really Bad Randomizer, its unpredictable items, and the chaotic battles waiting in the arena.</p>
+        </div>
+        <div class="trailer-frame">
+          <video controls playsinline preload="metadata" aria-label="Really Bad Randomizer official trailer">
+            <source src="assets/Really_Bad_Randomizer_Trailer.mp4" type="video/mp4">
+            Your browser does not support HTML video.
+          </video>
+        </div>
+        <p class="trailer-note">Press play to watch the Really Bad Randomizer trailer.</p>
+      </div>
+    </section>
+
+    <section id="gallery">
+      <div class="wrap">
+        <div class="section-head">
+          <div class="eyebrow"><span class="dot"></span> Screenshots & moments</div>
+          <h2>Game <span>Gallery</span></h2>
+          <p>Take a closer look at Really Bad Randomizer through in-game screenshots and gameplay clips. Explore random item loadouts, arena environments, and chaotic battles to see the unpredictable moments that make every round different.</p>
+        </div>
+        <div class="gallery-grid">
+          <figure class="gallery-card"><img src="assets/random-loadout-items.jpg" alt="Examples of random three-item loadouts: Badmade Sword, General Gun Ranged, Regen Coil, Actual Tree, Pet Rock, Super Charging Punch, Weapon Art, Bullet, and Speed Coil"><figcaption>Random Loadouts · Three items, endless combinations</figcaption></figure>
+          <figure class="gallery-card"><img src="assets/purple-arena-showcase.png" alt="A glowing purple geometric arena floating in a galaxy-like space"><figcaption>Purple Arena · A strange cosmic battle stage</figcaption></figure>
+          <figure class="gallery-card video-card"><video controls playsinline preload="metadata" poster="assets/snowy-arena-poster.jpg"><source src="assets/snowy-arena-gameplay.mp4" type="video/mp4">Your browser does not support HTML video.</video><figcaption>Snowy Arena · A gameplay run across the open map</figcaption></figure>
+          <figure class="gallery-card video-card"><video controls playsinline preload="metadata" poster="assets/close-combat-poster.jpg"><source src="assets/close-combat-fight.mp4" type="video/mp4">Your browser does not support HTML video.</video><figcaption>Close-Range Combat · A chaotic player-versus-player clash</figcaption></figure>
+          <figure class="gallery-card video-card"><video controls playsinline preload="metadata" poster="assets/energy-sword-poster.jpg"><source src="assets/purple-arena-energy-sword.mp4" type="video/mp4">Your browser does not support HTML video.</video><figcaption>Energy Sword Battle · Fighting in the glowing purple arena</figcaption></figure>
+          <figure class="gallery-card video-card"><video controls playsinline preload="metadata" poster="assets/defeat-poster.jpg"><source src="assets/defeat-moment.mp4" type="video/mp4">Your browser does not support HTML video.</video><figcaption>Defeat Moment · A funny “YOU DIED” finish</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="play">
+      <div class="wrap">
+        <div class="cta">
+          <div class="eyebrow"><span class="dot"></span> Ready to roll?</div>
+          <h2>Let the randomness begin.</h2>
+          <p>Three items. One fight. A whole lot of chaos.</p>
+          <a class="btn primary" href="https://www.roblox.com/games/85435371910064/Really-Bad-Randomizer" target="_blank" rel="noreferrer">Play Really Bad Randomizer ↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer><strong>REALLY BAD RANDOMIZER</strong> · A TestingLOL project · Made for chaotic fun</footer>
+  <script>
+    const menuButton = document.getElementById('menuButton');
+    const navLinks = document.getElementById('navLinks');
+    menuButton.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      menuButton.setAttribute('aria-expanded', String(open));
+    });
+    document.querySelectorAll('.navlinks a').forEach(link => {
+      link.addEventListener('click', () => {
+        navLinks.classList.remove('open');
+        menuButton.setAttribute('aria-expanded', 'false');
+        document.querySelectorAll('.navlinks a').forEach(item => item.classList.remove('active'));
+        link.classList.add('active');
+      });
+    });
+  </script>
+</body>
+</html>
